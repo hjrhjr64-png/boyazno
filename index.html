@@ -452,15 +452,18 @@ footer#credits .again{padding:0 0 2px;white-space:nowrap;align-items:flex-end}
 .posterTitle{font-size:min(11vw,15dvh);letter-spacing:-.017em;line-height:.96;margin:0 0 .11em -.057em}
 .posterTitle span{margin:0 .018em 0 -.016em}
 #cover a{position:relative;display:inline-block;min-height:0;pointer-events:auto;white-space:nowrap;text-decoration:none}
-#cover .colophon{position:absolute;right:max(var(--margin),env(safe-area-inset-right));bottom:max(7%,env(safe-area-inset-bottom) + 12px);font-size:clamp(12px,1.04vw,17px);text-transform:none}
+#cover .mono{position:absolute;bottom:max(7%,env(safe-area-inset-bottom) + 12px);font-size:clamp(12px,1.04vw,17px);text-transform:none}
+#cover .project{left:max(var(--margin),env(safe-area-inset-left))}
+#cover .colophon{right:max(var(--margin),env(safe-area-inset-right))}
 /* Keep a finger-sized tap target without changing the typesetting. */
 #cover a::before{content:"";position:absolute;inset:50% -3px auto;height:max(44px,100%);transform:translateY(-50%)}
-#cover a::after{content:"";position:absolute;inset:auto 0 -.09em;height:1px;background:linear-gradient(90deg,transparent,currentColor 8% 92%,transparent);opacity:.23;transition:opacity .22s ease}
-@media(hover:hover){#cover a:hover::after{opacity:.72}}
-#cover a:is(:active,:focus-visible)::after{opacity:.86}
 #cover a:focus-visible{outline-offset:4px}
-@media(prefers-reduced-motion:reduce){#cover a::after{transition:none}}
-@media(forced-colors:active){#cover a{text-decoration:underline}}
+.cinema #credits .by a{text-decoration:none}
+@media(hover:hover){
+ #cover a{transition:color .18s ease}
+ #cover a:hover{color:#60605e}
+}
+@media(prefers-reduced-motion:reduce){#cover a{transition:none}}
 #listen{pointer-events:auto;width:clamp(112px,18vmin,196px);aspect-ratio:1;border-radius:50%;background:#131313;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 #listen svg{width:45%;height:45%;fill:white}
 #listen:focus-visible{outline:3px solid #131313;outline-offset:6px;box-shadow:0 0 0 11px var(--paper)}
@@ -470,11 +473,11 @@ footer#credits .again{padding:0 0 2px;white-space:nowrap;align-items:flex-end}
  #cover{--margin:8.6vw;--caption:clamp(14px,3.8vw,22px)}
  #cover .imprint{top:8%}
  .posterTitle{font-size:min(18vw,10dvh)}
- #cover .colophon{font-size:clamp(12px,2.8vw,15px)}
+ #cover .mono{font-size:clamp(12px,2.8vw,15px)}
 }
 @media(max-height:500px){
  #cover{--caption:clamp(11px,3.3dvh,15px)}
- #cover .colophon{font-size:12px}
+ #cover .mono{font-size:12px}
 }
 @media(scripting:enabled){.cinema:not(.playing) main,.cinema:not(.playing) footer{visibility:hidden}}
 @media(max-height:405px){
@@ -494,6 +497,8 @@ footer#credits .again{padding:0 0 2px;white-space:nowrap;align-items:flex-end}
 .cinema.playing .cue[data-id="ring"]{color:var(--paper)!important}
 @supports ((background-clip:text) or (-webkit-background-clip:text)) and (color:color-mix(in srgb,black,white)){
  .cinema.playing .cue .unit{
+  /* Paint descenders and side bearings outside the tight line box without moving the baseline. */
+  padding:.18em .065em;margin:-.18em -.065em;
   background-image:linear-gradient(to right,currentColor var(--sung,0%),color-mix(in srgb,currentColor 46%,transparent) var(--sung,0%));
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent
  }
@@ -601,7 +606,7 @@ footer#credits .again{padding:0 0 2px;white-space:nowrap;align-items:flex-end}
   </article>
  </div>
 </main>
-<footer id="credits"><div><p>Арт-проект Артёма Кузина</p><p class="by">Спасибо группе «Бонд с кнопкой» за песню <a href="https://www.youtube.com/watch?v=mEJrEeDmbL0" target="_blank" rel="noopener noreferrer">«Боязно» ↗</a></p></div>
+<footer id="credits"><div><p>Арт-проект Артёма Кузина</p><p class="by">Спасибо группе «Бонд с кнопкой» за песню <a href="https://www.youtube.com/watch?v=mEJrEeDmbL0" target="_blank" rel="noopener noreferrer">«Боязно»</a></p></div>
  <a class="again" href="#start">К началу ↑</a>
 </footer>
 
@@ -626,6 +631,7 @@ footer#credits .again{padding:0 0 2px;white-space:nowrap;align-items:flex-end}
   <p class="posterTitle" aria-hidden="true">Боя<span>з</span>но</p>
   <p>По песне группы <a href="https://bondlive.ru/" target="_blank" rel="noopener noreferrer" aria-label="Бонд с кнопкой, сайт группы в новой вкладке">«Бонд с кнопкой»</a></p>
  </div>
+ <p class="project mono">Арт-проект</p>
  <a class="colophon mono" href="https://artemkuzin.ru/" target="_blank" rel="noopener noreferrer" aria-label="Артём Кузин, сайт автора в новой вкладке">Артём Кузин</a>
 </div>
 <div id="notice" role="status"></div>
@@ -999,7 +1005,7 @@ function knot(t,m){
  const bx=px+.828*w,by=py+.048*h;
  if(exit<1){
   ground(px+.317*w,py+h*.958,w*.667);
-  plateOnPage(kite,px,py,w)
+  if(!cinema)plateOnPage(kite,px,py,w)
  }
  alpha(1-span(.8,1.39,t),()=>{
   thread(bx,by,bx+(x-bx)*.31,by-(by-y)*.34,x-.38*r,y+.831*r,x,y,sw);
@@ -1014,6 +1020,7 @@ function knot(t,m){
   }
   C.lineWidth=sw*.76;C.strokeStyle='#262626';C.stroke()
  });
+ if(cinema&&exit<1)boyOverThread(px,py,w,h);
  const proj=camera(.45+un*1.97,-.39-t*.979,.19+un*.88,5.6);
  C.save();C.translate(x,y);C.scale(r,r);
  C.lineJoin='round';C.lineCap='round';
@@ -1387,11 +1394,14 @@ function telephone(t){
  })
 }
 function distanceCall(t){
- const appear=span(18.47,19.5,t),draw=span(18.63,19.64,t),exit=span(20.3,21.15,t);
+ // The clip cuts to the bridge here. Finish the portrait before that cut;
+ // only the wire should be drawn again when the bridge becomes a belt.
+ const depart=cinema?bridgeStart:21.15;
+ const appear=span(18.47,19.5,t),draw=span(18.63,19.64,t),exit=span(20.3,depart,t);
  const size=(small?min(.871*W,H*.597):min(.48*W,.825*H))*(.96+.162*span(18.49,20.8,t)+.135*exit);
  // The whole drawing follows the taut string. Until the cup has moved out
  // of frame, the line tip is always at the same point on the base of the cup.
- const easeOut=span(20.38,21.11,t);
+ const easeOut=span(20.38,cinema?depart:21.11,t);
  const turn=span(20.76,22.58,t);
  const beltY=strapAxis(turn);
  const base=H*(small?.694:.749),weight=max(.82,L*.00122);
@@ -2571,6 +2581,28 @@ function bobbin(sec){
  }
  C.restore()
 }
+// The pencil drawing is printed on white, without an alpha channel.
+// Recover a soft silhouette once so the wire stays behind the hair and hand.
+function boyOverThread(x,y,w,h){
+ if(!kite.naturalWidth)return;
+ let matte=samples.get('boyMatte');
+ if(!matte){
+  matte=document.createElement('canvas');
+  matte.width=kite.naturalWidth/2;matte.height=kite.naturalHeight/2;
+  const ctx=matte.getContext('2d');
+  ctx.drawImage(kite,0,0,matte.width,matte.height);
+  const mask=ctx.getImageData(0,0,matte.width,matte.height),data=mask.data;
+  for(let i=0;i<data.length;i+=4)data[i+3]=255*span(5,42,255-data[i+1]);
+  ctx.putImageData(mask,0,0);
+  ctx.globalCompositeOperation='source-in';ctx.fillStyle=paper;
+  ctx.fillRect(0,0,matte.width,matte.height);
+  samples.set('boyMatte',matte)
+ }
+ // At the start of the pull the drawing fades up. Its occlusion must
+ // already be solid, or the strand shows through until the fade finishes.
+ C.save();C.globalAlpha=1;C.drawImage(matte,x,y,w,h);C.restore();
+ plateOnPage(kite,x,y,w)
+}
 const letters=Array.from(logo.children);
 function spoolScene(sec){
  rect(0,0,W,H,paper);words(-1);
@@ -2611,11 +2643,12 @@ function spoolScene(sec){
 
 // The telephone wire becomes a suspended footbridge. Advance along the
 // centreline in perspective, then lift away to see it edge-on as the belt.
+const bridgeStart=20.973;
 function crossing(sec){
  const u=range(61.27,76.45,sec),spread=span(0,.206,u),rise=span(.647,1,u);
  const forward=32*(u+.045*sin(TAU*u)),angle=.162*sin(u*TAU)*sin(PI*u);
  const phase=sec-63.28,hit=pow(.5+.5*cos(TAU*phase/.661),5);
- const axis=strapAxis(span(20.76,22.58,21.02));
+ const axis=strapAxis(span(20.76,22.58,inkTime(sec)));
  const light=pulse(0,.24,.8,1,u),arch=spread*(1-rise);
  const vanish=W*(.53+.129*sin(u*6)),level=H*(.352+.062*sin(u*TAU));
  const k=min(.33*W,.42*H),nL=.226*L;
@@ -2688,7 +2721,7 @@ function crossing(sec){
 const cut=[
  [14.4,0],[16.36,.62],[17.43,1.05],[20.82,2.32],[24.32,3.54],
  [28.27,5.01],[33.73,6.51],[37.4,7.99],[40.46,9.58],[44.59,11.73],
- [50.18,14.1],[52.4,15.68],[54.8,17.34],[57.33,19.14],[59.6,20.18],[61.27,20.973],
+ [50.18,14.1],[52.4,15.68],[54.8,17.34],[57.33,19.14],[59.6,20.18],[61.27,bridgeStart],
  [76.45,21.062],[78.41,21.57],[80.41,22.03],[82.78,23.14],[82.94,23.67],
  [85.06,25.87],[88.55,27.56],[92.62,29.28],[94.737,31.04],[95.46,32.27],
  [98.59,34.78],[102.38,35.87],[102.97,36.43],[106.36,37.55],[108.51,39.33],
